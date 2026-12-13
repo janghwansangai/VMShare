@@ -2,9 +2,9 @@
 const CONFIG = {
   // GitHub 저장소 주소 (예: "https://github.com/계정/VMShare").
   // 비워 두면, 사이트가 GitHub Pages(계정.github.io/저장소)에 있을 때 자동으로 알아냅니다.
-  repo: "",
+  repo: "https://github.com/janghwansangai/VMShare",
   // 유튜브 영상 주소 (예: "https://youtu.be/AbCdEfGhIjK"). 비워 두면 '영상 준비 중'이 보입니다.
-  youtube: "",
+  youtube: "https://youtu.be/Dj4hnYVUz5M",
 };
 
 (function () {

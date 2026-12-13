@@ -2,6 +2,8 @@
 
 Apple Silicon 맥과 VMware Fusion의 **Windows 11 Arm 가상 머신** 사이에서 파일을 옮기는 맥 프로그램입니다.
 
+**안내 사이트:** https://vmshare.pages.dev · **설치·사용법 영상(3분 40초):** https://youtu.be/Dj4hnYVUz5M
+
 - Windows에서 **VPN이 켜져 있어도**, 와이파이가 바뀌어도 동작합니다. 네트워크 공유(SMB)를 쓰지 않고 VMware Tools 내부 통로(`vmrun`)로 옮기기 때문입니다.
 - Apple Silicon의 Windows Arm 게스트는 VMware 공유 폴더를 지원하지 않습니다. VMShare는 그 빈자리를 채우려고 만들었습니다.
 - **파일이 사라지지 않는 것**을 가장 중요하게 만들었습니다. 상대편 사본이 원본과 똑같은지 확인한 뒤에만 원본을 '보낸 파일 보관함'으로 옮깁니다.
@@ -172,8 +174,10 @@ zsh uninstall.sh
 - 대상은 macOS의 zsh 5.9와 BSD 도구입니다. GNU 전용 옵션(`sed -i` 인자 없이, `stat -c`, `timeout`, `readlink -f`)을 쓰지 마세요.
 - **"검증된 사본 없이 원본을 지우지 않는다"** 원칙을 깨는 변경은 받지 않습니다. 삭제·이동 로직을 바꾸면 `tests/`에 재현 시험을 함께 추가해 주세요.
 - 실제 VM에서 시험할 때는 보내기·받는 폴더가 아닌 **시험용 폴더와 시험 파일**만 쓰고, 암호를 명령줄·파일·기록에 남기지 마세요.
-- 안내 사이트: 저장소의 **Settings › Pages**에서 Branch를 `main`, 폴더를 `/docs`로 고르면 `https://<계정>.github.io/<저장소>/`에 공개됩니다.
-  내려받기 링크는 이 주소에서 저장소를 자동으로 알아내고, 영상은 `docs/site.js` 맨 위 `CONFIG.youtube`에 유튜브 주소를 넣으면 나타납니다.
+- 안내 사이트(`docs/`)는 두 곳에 같은 내용으로 올립니다.
+  - Cloudflare Pages(https://vmshare.pages.dev): `npx wrangler pages deploy docs --project-name vmshare --branch main` — 보안 헤더는 `docs/_headers`
+  - GitHub Pages(https://janghwansangai.github.io/VMShare/): Settings › Pages에서 `main` 브랜치 `/docs` — 푸시하면 자동으로 바뀜
+  - 저장소 주소와 영상은 `docs/site.js` 맨 위 `CONFIG`에서 바꿉니다.
   사이트는 외부 글꼴·분석 도구를 쓰지 않고, 유튜브는 재생 단추를 누를 때만(youtube-nocookie) 불러옵니다.
 
 ## 라이선스
