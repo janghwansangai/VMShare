@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>VMShare — 맥 ↔ Windows 가상 머신 파일 옮기기</title>
+  <meta name="description" content="Apple Silicon 맥과 VMware Fusion의 Windows 11 Arm 가상 머신 사이에서 파일을 옮기는 무료 프로그램. VPN이 켜져 있어도 동작하고, 네트워크 포트를 열지 않으며, 확인된 사본 없이 원본을 지우지 않습니다.">
+  <meta property="og:title" content="VMShare — 맥 ↔ Windows 가상 머신 파일 옮기기">
+  <meta property="og:description" content="VPN이 켜져 있어도, 공유 폴더 없이도. 파일이 사라지지 않게 만든 무료 프로그램.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">⇄</span>VMShare</a>
+    <nav aria-label="바로가기">
+      <a class="opt" href="#video">영상</a>
+      <a class="opt" href="#features">특징</a>
+      <a href="#install">설치</a>
+      <a class="opt" href="#usage">사용법</a>
+      <a class="opt" href="#faq">묻고 답하기</a>
+      <a class="btn small ghost" data-link="repo" href="#download">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>맥 ↔ Windows 가상 머신,<br><em>파일을 안전하게</em> 옮기세요</h1>
+        <p class="lead">VMShare는 Apple Silicon 맥과 VMware Fusion의 Windows 11 Arm 가상 머신 사이에서 파일을 옮기는 무료 프로그램입니다. 메뉴 막대 창에 끌어 놓기만 하면 됩니다.</p>
+        <div class="actions">
+          <a class="btn primary" data-link="zip" href="#download">⬇︎ 내려받기 (ZIP)</a>
+          <a class="btn ghost" href="#video">▶ 영상으로 보기</a>
+        </div>
+        <ul class="badges">
+          <li>VPN이 켜져 있어도 동작</li>
+          <li>네트워크 포트 0개</li>
+          <li>확인 전에는 원본을 지우지 않음</li>
+          <li>무료 · MIT 라이선스</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/panel-idle.png" width="680" height="738" alt="VMShare 메뉴 막대 창: 맥과 Windows 상자, 파일을 끌어 놓는 자리, 지금 옮기기 단추"></div>
+    </div>
+  </div>
+
+  <section id="video">
+    <div class="wrap">
+      <p class="kicker">4분 영상</p>
+      <h2>설치부터 사용법까지 한 번에</h2>
+      <p class="desc">준비물, 내려받기, 설치, 파일 옮기기, 꼭 알아 둘 점을 차례로 보여 드립니다.</p>
+      <div class="video" id="video-box">
+        <button type="button" aria-label="영상 재생 (유튜브)">
+          <img src="images/video-thumb.png" width="1280" height="720" alt="VMShare 설치·사용법 영상 미리보기">
+          <span class="play" aria-hidden="true"></span>
+          <span class="soon">영상 준비 중이에요</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <p class="kicker">왜 VMShare인가요</p>
+      <h2>공유 폴더도, 네트워크 공유도 없이</h2>
+      <p class="desc">Apple Silicon의 Windows Arm 가상 머신은 VMware 공유 폴더를 지원하지 않고, 네트워크 공유(SMB)는 Windows에서 VPN을 켜면 막힐 수 있습니다. VMShare는 VMware Tools의 내부 통로로 옮깁니다.</p>
+      <div class="flow" aria-label="동작 방식">
+        <div class="side mac">맥<small>~/VMShare</small></div>
+        <div class="arr" aria-hidden="true">⇄</div>
+        <div class="pipe"><b>VMware Tools 내부 통로</b>vmrun 게스트 작업 · 네트워크 포트 0개</div>
+        <div class="arr" aria-hidden="true">⇄</div>
+        <div class="side win">Windows<small>C:\Users\&lt;계정&gt;\VMShare</small></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="em">🛡</div><h3>VPN이 켜져 있어도</h3><p>네트워크를 쓰지 않아서 Windows에서 VPN을 켜도, 와이파이가 바뀌어도 동작합니다.</p></div>
+        <div class="card"><div class="em">🔒</div><h3>열린 문이 없어요</h3><p>네트워크 포트를 하나도 열지 않습니다. 카페 같은 공용 와이파이에서도 밖에서 들어올 길이 없습니다.</p></div>
+        <div class="card"><div class="em">✅</div><h3>파일이 사라지지 않게</h3><p>받은 쪽 사본이 원본과 한 바이트까지 같은지 확인한 뒤에야 원본을 '보낸 파일 보관함'으로 옮깁니다(7일 보관).</p></div>
+        <div class="card"><div class="em">🧩</div><h3>반쪽 파일이 보이지 않아요</h3><p>옮기는 중인 파일은 작업 폴더에 두었다가, 확인이 끝나면 받는 폴더에 한 번에 들여놓습니다.</p></div>
+        <div class="card"><div class="em">🔑</div><h3>암호는 키체인에만</h3><p>Windows 암호는 맥 키체인에만 저장하고, 설정 파일이나 기록에는 남기지 않습니다.</p></div>
+        <div class="card"><div class="em">🤫</div><h3>알림에 파일 이름 없음</h3><p>잠금 화면에 개인정보가 든 파일 이름이 보이지 않도록 알림에는 파일 이름을 넣지 않습니다. 이름은 메뉴 막대 창에서만 보여요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <div class="wrap">
+      <p class="kicker">준비물</p>
+      <h2>이런 환경에서 씁니다</h2>
+      <p class="desc">아래가 모두 갖춰져 있으면 설치할 수 있어요.</p>
+      <table>
+        <tr><th>맥</th><td>Apple Silicon 맥, macOS 13(Ventura) 이상</td></tr>
+        <tr><th>VMware</th><td>VMware Fusion 13 이상, 응용 프로그램 폴더에 설치</td></tr>
+        <tr><th>Windows</th><td>Windows 11 Arm 가상 머신, <b>VMware Tools 설치·실행 중</b></td></tr>
+        <tr><th>Windows 계정</th><td><b>암호가 있는</b> 계정 (암호가 비어 있으면 vmrun이 거부합니다). 로컬 계정에서 시험했습니다</td></tr>
+        <tr><th>메뉴 막대 앱 (선택)</th><td>Xcode 또는 Xcode 명령어 도구 — 터미널에서 <code>xcode-select --install</code>. 없으면 간단한 'VMShare 지금 옮기기' 앱으로 설치됩니다</td></tr>
+      </table>
+      <p class="note">가상 머신이 암호로 잠겨 있어도 됩니다. Fusion이 키체인에 저장한 VM 암호를 찾아 쓰고, 없으면 설치할 때 직접 입력합니다. Intel 맥과 Windows x64 게스트는 시험하지 않았습니다.</p>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <p class="kicker">설치</p>
+      <h2>5분이면 끝나요</h2>
+      <p class="desc">설치 프로그램이 묻는 대로 답하면 됩니다. 설치 전에 이 가상 머신에서 파일 옮기기가 되는지 먼저 시험하고, 안 되면 아무것도 설치하지 않습니다.</p>
+      <ol class="steps">
+        <li><h3>Windows 가상 머신을 켜고 로그인합니다</h3><p>VMware Tools가 돌고 있어야 연결할 수 있어요.</p></li>
+        <li><h3>내려받아 압축을 풉니다</h3>
+          <p><a data-link="zip" href="#download">ZIP 내려받기</a> 또는 <a data-link="repo" href="#download">GitHub 페이지</a>에서 받으세요. <b>설치하기 전에 <code>src/install.sh</code>와 <code>src/vmshare.sh</code>를 한번 읽어 보는 것</b>이 안전합니다.</p></li>
+        <li><h3>터미널에서 <code>src</code> 폴더로 갑니다</h3>
+          <pre data-copy><code>cd ~/Downloads/VMShare-main/src</code></pre>
+          <p>폴더 위치가 다르면 <code>cd </code>(뒤에 한 칸)까지 친 뒤, Finder에서 <code>src</code> 폴더를 터미널 창으로 끌어 놓고 Enter를 누르세요.</p></li>
+        <li><h3>설치 프로그램을 실행합니다</h3>
+          <pre data-copy><code>zsh install.sh</code></pre>
+          <ul>
+            <li><b>Windows 계정 이름과 암호</b>를 묻습니다. 암호는 화면에 보이지 않고 맥 키체인에만 저장됩니다(영문·숫자·기호만).</li>
+            <li>맥이 <b>키체인 접근</b>을 물으면 맥 로그인 암호를 넣고 <b>[허용]</b>을 누르세요. <b>[항상 허용]은 누르지 마세요.</b></li>
+            <li>Windows 쪽 폴더는 <code>C:\Users\&lt;계정&gt;\VMShare</code>에 만듭니다.</li>
+          </ul></li>
+        <li><h3>실행 방식을 고릅니다</h3>
+          <ul>
+            <li><b>1) 필요할 때만 (권장):</b> 메뉴 막대 앱을 이 맥에서 직접 만들어 엽니다. 옮길 때만 잠깐 돌고 스스로 멈춥니다.</li>
+            <li><b>2) 항상 켜 두기:</b> 로그인하면 켜져서 5초마다 확인합니다. 넣기만 하면 알아서 옮깁니다.</li>
+          </ul></li>
+      </ol>
+      <p class="note"><b>서명·공증을 받지 않은 앱입니다.</b> 대신 완성된 앱을 내려받지 않고, 설치할 때 여러분의 맥에서 소스 코드로 직접 만들기 때문에 보통은 경고 없이 열립니다. 경고가 나오면 <b>시스템 설정 › 개인정보 보호 및 보안</b>에서 <b>[그래도 열기]</b>를 누르세요. 다른 사람이 만들어 둔 VMShare.app은 받아 쓰지 마세요.</p>
+    </div>
+  </section>
+
+  <section id="usage">
+    <div class="wrap usage">
+      <div>
+        <p class="kicker">사용법</p>
+        <h2>끌어 놓고, 누르면 끝</h2>
+        <p class="desc">화면 위쪽 메뉴 막대의 ⇄ 아이콘을 누르면 창이 열립니다. 오른쪽 위에서 Windows가 켜져 있는지 바로 보여요.</p>
+        <div class="card"><span class="tag mac">맥 → Windows</span><h3>창에 파일을 끌어 놓기</h3><p>원본은 그대로 두고 복사해서 보냅니다. Windows의 <code>VMShare\맥에서 온 파일</code>에 도착해요.</p></div>
+        <div class="card"><span class="tag win">Windows → 맥</span><h3>'맥으로 보내기'에 넣고 [지금 옮기기]</h3><p>Windows의 <code>VMShare\맥으로 보내기</code>에 넣은 뒤, 맥 창에서 [지금 옮기기]를 누르세요. 보통 10~30초 걸리고, 끝나면 방금 도착한 파일을 바로 열 수 있어요.</p></div>
+        <div class="card"><span class="tag mac">폴더로 직접</span><h3>보내기 폴더에 넣어도 돼요</h3><p>맥 <code>~/VMShare/윈도우로 보내기</code> ↔ Windows <code>맥에서 온 파일</code>, Windows <code>맥으로 보내기</code> ↔ 맥 <code>~/VMShare/윈도우에서 온 파일</code></p></div>
+      </div>
+      <div class="shot"><img src="images/panel-done.png" width="680" height="901" alt="옮긴 뒤 VMShare 창: 다 옮겼어요, 방금 도착한 파일 두 개와 열기 단추"></div>
+    </div>
+  </section>
+
+  <section id="tips" class="alt">
+    <div class="wrap">
+      <p class="kicker">꼭 알아 둘 점</p>
+      <h2>이것만 기억하세요</h2>
+      <div class="grid">
+        <div class="card"><div class="em">💾</div><h3>저장하고 닫은 뒤 보내기</h3><p>열려 있는 파일은 닫은 뒤에 옮겨집니다. 한글(HWP)은 파일을 붙잡지 않아 마지막 저장본이 옮겨지니, 저장하고 닫은 뒤 넣으세요.</p></div>
+        <div class="card"><div class="em">📦</div><h3>하위 폴더는 ZIP으로</h3><p>Windows에서 보내는 폴더는 하위 폴더가 없어야 합니다. 있으면 ZIP으로 압축해서 넣어 주세요.</p></div>
+        <div class="card"><div class="em">🔁</div><h3>덮어쓰지 않아요</h3><p>같은 이름이 있으면 '이름 (2)'로 받습니다. 원본은 '보낸 파일 보관함'에 7일 동안 남아 있어요.</p></div>
+      </div>
+      <p class="note"><b>처음에는 작은 시험 파일로 양쪽을 먼저 써 보세요.</b> VMShare는 보증 없이 배포되는 프로그램입니다. 중요한 파일은 따로 백업해 두세요. 개인정보가 든 파일은 소속 회사·기관의 지침에 맞게 관리하고, 다 쓴 뒤에는 받은 폴더와 보관함에서 지우세요.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">묻고 답하기</p>
+      <h2>자주 묻는 질문</h2>
+      <details><summary>"확인되지 않은 개발자" 경고가 나와요</summary>
+        <p>VMShare는 Apple 개발자 서명·공증을 받지 않았습니다. 보통은 내 맥에서 직접 만들어져 경고가 나오지 않지만, 나오면 시스템 설정 › 개인정보 보호 및 보안에서 [그래도 열기]를 누르세요.</p></details>
+      <details><summary>암호는 어디에 저장되나요?</summary>
+        <p>맥 키체인에만 저장됩니다. 다만 vmrun은 암호를 명령 인자로만 받기 때문에, 옮기는 순간 같은 맥의 다른 프로그램이 프로세스 목록에서 볼 수 있습니다. FileVault를 켜고, VMShare만 쓰는 관리자 아닌 Windows 계정을 따로 쓰면 더 안전합니다.</p></details>
+      <details><summary>Windows가 꺼져 있으면 어떻게 되나요?</summary>
+        <p>'필요할 때만' 방식은 "Windows가 꺼져 있어 옮기지 못했어요" 알림만 띄우고 끝납니다. '항상 켜 두기' 방식은 Windows가 켜질 때까지 기다렸다가 옮깁니다.</p></details>
+      <details><summary>Windows 암호를 바꿨어요</summary>
+        <p><code>zsh install.sh</code>를 다시 실행하세요. 암호가 틀리면 계정 잠김을 막기 위해 한 번만 시도하고 멈춥니다.</p></details>
+      <details><summary>지우려면 어떻게 하나요?</summary>
+        <p><code>src</code> 폴더에서 <code>zsh uninstall.sh</code>를 실행하세요. 프로그램과 앱을 지우고, 키체인 암호도 지울지 묻습니다. <code>~/VMShare</code>와 Windows의 VMShare 폴더는 안의 파일 보호를 위해 그대로 둡니다.</p></details>
+      <details><summary>문제가 생기면 어디에 알리나요?</summary>
+        <p>먼저 <code>~/Library/Logs/VMShare.log</code>의 마지막 부분을 보세요. 해결되지 않으면 <a data-link="issues" href="#download">GitHub Issues</a>에 알려 주세요. <b>기록에는 파일 이름이 들어 있으니 붙여 넣기 전에 지우거나 가려 주시고, 암호는 어디에도 적지 마세요.</b></p></details>
+      <details><summary>어떻게 만들어졌는지 더 알고 싶어요</summary>
+        <p>무결성 원칙, 옮기는 흐름, 복구 방법, 남는 위험을 <a data-link="design" href="#download">설계 문서</a>에 정리했습니다. 모의 시험 141개로 파일이 사라지는 경로가 없는지 확인합니다.</p></details>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="cta">
+        <h2>지금 내려받기</h2>
+        <p>무료 · MIT 라이선스 · 소스 코드 공개</p>
+        <div class="actions">
+          <a class="btn primary" data-link="zip" href="#download">⬇︎ ZIP 내려받기</a>
+          <a class="btn ghost" data-link="repo" href="#download">GitHub에서 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    VMShare · <a data-link="repo" href="#download">소스 코드</a> · MIT 라이선스 · 어떤 보증도 하지 않습니다 — 중요한 파일은 따로 백업하세요.<br>
+    VMware, Windows, macOS는 각 회사의 상표이며, VMShare는 이 회사들과 관계가 없습니다.
+  </div>
+</footer>
+
+</body>
+</html>

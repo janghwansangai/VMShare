@@ -163,6 +163,7 @@ zsh uninstall.sh
   tests/mock_vmrun.sh       가짜 vmrun (C:\경로 → 임시 폴더로 흉내)
   tests/app_rules_test.swift 메뉴 막대 앱의 끌어 놓기 규칙 시험
   docs/DESIGN.md            설계 원칙·흐름·복구·남는 위험
+  docs/index.html           안내·내려받기 사이트 (GitHub Pages, site.css·site.js·images/)
   ```
 - 모의 시험 실행 (결과는 파이프 대신 파일로 받으세요. 남은 시험 프로세스가 파이프를 붙잡으면 끝나지 않습니다):
   ```
@@ -171,6 +172,9 @@ zsh uninstall.sh
 - 대상은 macOS의 zsh 5.9와 BSD 도구입니다. GNU 전용 옵션(`sed -i` 인자 없이, `stat -c`, `timeout`, `readlink -f`)을 쓰지 마세요.
 - **"검증된 사본 없이 원본을 지우지 않는다"** 원칙을 깨는 변경은 받지 않습니다. 삭제·이동 로직을 바꾸면 `tests/`에 재현 시험을 함께 추가해 주세요.
 - 실제 VM에서 시험할 때는 보내기·받는 폴더가 아닌 **시험용 폴더와 시험 파일**만 쓰고, 암호를 명령줄·파일·기록에 남기지 마세요.
+- 안내 사이트: 저장소의 **Settings › Pages**에서 Branch를 `main`, 폴더를 `/docs`로 고르면 `https://<계정>.github.io/<저장소>/`에 공개됩니다.
+  내려받기 링크는 이 주소에서 저장소를 자동으로 알아내고, 영상은 `docs/site.js` 맨 위 `CONFIG.youtube`에 유튜브 주소를 넣으면 나타납니다.
+  사이트는 외부 글꼴·분석 도구를 쓰지 않고, 유튜브는 재생 단추를 누를 때만(youtube-nocookie) 불러옵니다.
 
 ## 라이선스
 [MIT](LICENSE) — 누구나 자유롭게 쓰고, 고치고, 나눌 수 있습니다. 저작권 표시와 라이선스 문구만 함께 남겨 주세요. 어떤 보증도 하지 않습니다.
