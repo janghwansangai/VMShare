@@ -1,0 +1,14 @@
+# macOS가 만드는 파일
+.DS_Store
+
+# 기록 파일 — 개인 파일 이름이 들어 있을 수 있으므로 저장소에 넣지 않습니다
+*.log
+*.log.old
+
+# 실제 설정·개인 설정 (암호는 키체인에만 있지만, 경로·계정 이름이 들어 있음)
+config
+.claude/settings.local.json
+
+# 시험 중에 생기는 임시 파일
+vmshare-test.*
+vmshare-cap.*
