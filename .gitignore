@@ -12,3 +12,7 @@ config
 # 시험 중에 생기는 임시 파일
 vmshare-test.*
 vmshare-cap.*
+
+# 비밀 값 파일 (이 프로젝트에는 없지만 실수로 올리지 않도록)
+.env
+.env.*
